@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Products</h2>
+<form method="POST" action="/add_product">
+    <input type="text" name="name" placeholder="Product Name" required>
+    <input type="submit" value="Add Product">
+</form>
+<table>
+<tr><th>ID</th><th>Name</th></tr>
+{% for p in products %}
+<tr><td>{{ p[0] }}</td><td>{{ p[1] }}</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

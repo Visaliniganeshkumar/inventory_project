@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Product Movements</h2>
+<form method="POST" action="/add_movement">
+    <label>Product:</label>
+    <select name="product_id">
+        {% for p in products %}
+            <option value="{{ p[0] }}">{{ p[1] }}</option>
+        {% endfor %}
+    </select>
+    <label>From Location:</label>
+    <select name="from_location">
+        <option value="">-- None --</option>
+        {% for l in locations %}
+            <option value="{{ l[0] }}">{{ l[1] }}</option>
+        {% endfor %}
+    </select>
+    <label>To Location:</label>
+    <select name="to_location">
+        <option value="">-- None --</option>
+        {% for l in locations %}
+            <option value="{{ l[0] }}">{{ l[1] }}</option>
+        {% endfor %}
+    </select>
+    <input type="number" name="qty" placeholder="Qty" required>
+    <input type="submit" value="Add Movement">
+</form>
+<table>
+<tr><th>ID</th><th>Product</th><th>From</th><th>To</th><th>Qty</th><th>Timestamp</th></tr>
+{% for m in movements %}
+<tr>
+<td>{{ m[0] }}</td>
+<td>{{ m[4] }}</td>
+<td>{{ m[2] }}</td>
+<td>{{ m[3] }}</td>
+<td>{{ m[5] }}</td>
+<td>{{ m[1] }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

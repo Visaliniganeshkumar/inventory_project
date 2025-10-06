@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Locations</h2>
+<form method="POST" action="/add_location">
+    <input type="text" name="name" placeholder="Location Name" required>
+    <input type="submit" value="Add Location">
+</form>
+<table>
+<tr><th>ID</th><th>Name</th></tr>
+{% for l in locations %}
+<tr><td>{{ l[0] }}</td><td>{{ l[1] }}</td></tr>
+{% endfor %}
+</table>
+{% endblock %}
